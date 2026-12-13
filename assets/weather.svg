@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <g id="smile" fill="#32343b">
+      <ellipse cx="-13" cy="-3" rx="2.2" ry="3.6"/>
+      <ellipse cx="13" cy="-3" rx="2.2" ry="3.6"/>
+      <path d="M-6 4q6 8 12 0" fill="none" stroke="#32343b" stroke-linecap="round" stroke-width="2.8"/>
+      <g fill="#ff9a84">
+        <ellipse cx="-21" cy="4" rx="5" ry="3"/>
+        <ellipse cx="21" cy="4" rx="5" ry="3"/>
+      </g>
+    </g>
+    <g id="sunny">
+      <g fill="#ffcd50" stroke="#3b3731" stroke-width="3.2" stroke-linecap="round">
+        <path d="M0-37C21-37 38-20 37 1S22 38 0 37S-38 22-37-1-20-38 0-37Z"/>
+        <path d="M-2-48l-1-13M22-42l6-11m12 25 10-7m-3 31 13-1M44 19l12 5M29 39l7 10M4 48l1 13m-25-17-6 10m-14-25-10 7m3-31-14 2m17-26-12-5m27-14-8-11"/>
+      </g>
+      <path d="M-31 8Q-21 34 5 32A32 32 0 0 0 32 4Q18 32-11 23Q-23 19-31 8" fill="#ffb348"/>
+      <path d="M-23-15q5-9 17-12" stroke="#fff2b4" fill="none" stroke-width="4.5" stroke-linecap="round"/>
+      <use xlink:href="#smile" transform="translate(-3 2)"/>
+    </g>
+    <g id="crescent">
+      <path d="M9-41C-21-45-45-25-43 3S-11 49 14 38Q34 30 39 9C1 19-16-19 9-41Z" fill="#ffdf78" stroke="#343347" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M-32 1q4 6 8 0m9 7q4 6 8 0m-20 4q1 6 7 4" fill="none" stroke="#343347" stroke-linecap="round" stroke-width="2.7"/>
+      <path d="M30-38q1 11 11 13-10 2-11 13-2-11-12-13 10-2 12-13Z" fill="#ffdf78" stroke="#343347" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    <path id="spark" d="M0-8Q1-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8Z" fill="#ffdb66" stroke="#463e38" stroke-width="1.8" stroke-linejoin="round"/>
+    <path id="wisp" d="M-24 8C-38 6-35-11-22-9C-17-28 8-28 13-8C30-13 35 7 19 8Z" fill="#fffefa" stroke="#303944" stroke-width="2.8" stroke-linejoin="round"/>
+    <g id="puff">
+      <path d="M-40 33C-73 30-72-14-41-15Q-34-15-30-12C-23-49 26-47 33-13C67-17 74 29 41 33Q3 36-40 33Z" fill="#fffefa" stroke="#303944" stroke-width="3.2"/>
+      <path d="M-57 7Q-55 20-40 22L39 23Q54 23 58 9Q58 27 40 29Q-4 32-40 29Q-57 27-57 7" fill="#d4e6f7"/>
+      <g stroke="#303944" stroke-linecap="round" stroke-width="2.8" fill="none">
+        <path d="M-19 5q4 6 9 0m20 0q4 6 9 0M-5 12q5 6 10 0"/>
+      </g>
+      <g fill="#ffb09a"><ellipse cx="-23" cy="12" rx="5" ry="2.8"/><ellipse cx="23" cy="12" rx="5" ry="2.8"/></g>
+    </g>
+    <g id="flake" stroke="#3b729b" stroke-width="2.6" stroke-linecap="round">
+      <path d="M0-7V7M-6-3 6 3M-6 3 6-3"/>
+    </g>
+    <path id="drop" d="M0-9Q-7 0-6 4A6.2 6.2 0 0 0 6 4Q7 0 0-9Z" fill="#69b8ef" stroke="#33495e" stroke-width="2.4" stroke-linejoin="round"/>
+    <g id="drops">
+      <use xlink:href="#drop" transform="translate(47 101) rotate(16)"/>
+      <use xlink:href="#drop" transform="translate(80 114) rotate(13)"/>
+      <use xlink:href="#drop" transform="translate(112 101) rotate(20)"/>
+    </g>
+    <path id="bolt" d="M77 77L62 103h15l-4 22 25-32H85l10-16Z" fill="#ffcd50" stroke="#303944" stroke-linejoin="round" stroke-width="3"/>
+    <g id="wind" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+      <path d="M0 15q18 2 38 0c16-2 5-24-4-12M7 25h51c19 0 10-23-1-15M21 34h17c17 0 10 19 0 12"/>
+    </g>
+    <g id="stormcloud">
+      <use xlink:href="#wisp" transform="translate(103 30) scale(1.16)"/>
+      <use xlink:href="#puff" transform="translate(74 53) scale(.9)"/>
+    </g>
+  </defs>
+
+  <symbol id="sky" viewBox="0 0 252 122">
+    <use xlink:href="#sunny" transform="translate(55 59) rotate(-10) scale(.85)"/>
+    <use xlink:href="#wind" transform="translate(96 50) rotate(-8) scale(.91)" color="#7391a9"/>
+    <use xlink:href="#puff" transform="translate(198 48) rotate(7) scale(.78)"/>
+    <use xlink:href="#drops" transform="translate(133 17) scale(.76)"/>
+  </symbol>
+  <symbol id="sun" viewBox="0 0 160 132">
+    <use xlink:href="#sunny" transform="translate(80 66) rotate(-8)"/>
+    <use xlink:href="#spark" x="22" y="25"/>
+    <use xlink:href="#spark" transform="translate(141 99) scale(1.12)"/>
+    <use xlink:href="#spark" transform="translate(128 113) scale(.65)"/>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 160 132">
+    <use xlink:href="#crescent" transform="translate(80 65) scale(1.23)"/>
+    <use xlink:href="#spark" x="27" y="20"/>
+    <use xlink:href="#spark" x="139" y="62"/>
+    <use xlink:href="#spark" x="118" y="113"/>
+  </symbol>
+  <symbol id="cloud" viewBox="0 0 160 132">
+    <use xlink:href="#wisp" transform="translate(111 43) rotate(8) scale(1.36)"/>
+    <use xlink:href="#puff" transform="translate(70 64) rotate(-4) scale(.96)"/>
+    <use xlink:href="#wind" transform="translate(76 97) scale(.68)" color="#628aae"/>
+  </symbol>
+  <symbol id="cloudy" viewBox="0 0 160 132">
+    <use xlink:href="#wisp" transform="translate(37 33) scale(.82)"/>
+    <use xlink:href="#puff" transform="translate(90 72) rotate(5)"/>
+    <use xlink:href="#wisp" transform="translate(35 107) scale(.8)"/>
+  </symbol>
+  <symbol id="partly" viewBox="0 0 160 132">
+    <use xlink:href="#sunny" transform="translate(100 51) rotate(9) scale(.8)"/>
+    <use xlink:href="#puff" transform="translate(61 93) scale(.88)"/>
+  </symbol>
+  <symbol id="night" viewBox="0 0 160 132">
+    <use xlink:href="#crescent" transform="translate(102 48) scale(.96)"/>
+    <use xlink:href="#spark" x="38" y="28"/>
+    <use xlink:href="#puff" transform="translate(62 92) scale(.9)"/>
+  </symbol>
+  <symbol id="drizzle" viewBox="0 0 160 132">
+    <use xlink:href="#puff" x="80" y="49"/>
+    <g fill="#5d9bcf">
+      <circle cx="35" cy="100" r="3.7"/><circle cx="60" cy="115" r="3.7"/>
+      <circle cx="83" cy="99" r="3.7"/><circle cx="102" cy="114" r="3.7"/><circle cx="125" cy="97" r="3.7"/>
+    </g>
+  </symbol>
+  <symbol id="rain" viewBox="0 0 160 132">
+    <use xlink:href="#puff" x="80" y="49"/>
+    <use xlink:href="#drops"/>
+  </symbol>
+  <symbol id="shower" viewBox="0 0 160 132">
+    <use xlink:href="#sunny" transform="translate(110 43) scale(.65)"/>
+    <use xlink:href="#puff" transform="translate(64 64) scale(.85)"/>
+    <use xlink:href="#drops" transform="translate(1 27) scale(.81)"/>
+  </symbol>
+  <symbol id="downpour" viewBox="0 0 160 132">
+    <use xlink:href="#stormcloud"/>
+    <path d="M38 92l-9 17m28-15-15 29m35-30-11 20m30-21-16 31m36-32-11 22m29-24-15 30" fill="none" stroke="#468eca" stroke-linecap="round" stroke-width="5"/>
+  </symbol>
+  <symbol id="snow" viewBox="0 0 160 132">
+    <use xlink:href="#puff" x="80" y="51"/>
+    <use xlink:href="#flake" x="50" y="103"/><use xlink:href="#flake" x="80" y="115"/><use xlink:href="#flake" x="110" y="103"/>
+  </symbol>
+  <symbol id="blizzard" viewBox="0 0 160 132">
+    <use xlink:href="#puff" transform="translate(85 42) rotate(-7) scale(.94)"/>
+    <use xlink:href="#wind" transform="translate(15 79) scale(.92)" color="#628aae"/>
+    <use xlink:href="#flake" x="19" y="21"/><use xlink:href="#flake" x="94" y="103"/>
+    <use xlink:href="#flake" x="123" y="116"/><use xlink:href="#flake" x="141" y="90"/>
+  </symbol>
+  <symbol id="sleet" viewBox="0 0 160 132">
+    <use xlink:href="#puff" x="80" y="51"/>
+    <use xlink:href="#flake" x="50" y="103"/><use xlink:href="#drop" x="80" y="115"/><use xlink:href="#flake" x="110" y="103"/>
+  </symbol>
+  <symbol id="ice" viewBox="0 0 160 132">
+    <use xlink:href="#stormcloud"/>
+    <g fill="white" stroke="#507c99" stroke-width="2.6">
+      <circle cx="34" cy="102" r="6"/><circle cx="57" cy="119" r="5"/><circle cx="76" cy="100" r="6"/>
+      <circle cx="100" cy="115" r="7"/><circle cx="126" cy="95" r="5"/>
+    </g>
+  </symbol>
+  <symbol id="storm" viewBox="0 0 160 132">
+    <use xlink:href="#stormcloud"/>
+    <use xlink:href="#bolt"/>
+    <use xlink:href="#drop" transform="translate(39 104) rotate(20)"/>
+    <use xlink:href="#drop" transform="translate(117 101) rotate(20)"/>
+  </symbol>
+  <symbol id="snowstorm" viewBox="0 0 160 132">
+    <use xlink:href="#stormcloud"/>
+    <use xlink:href="#bolt"/>
+    <use xlink:href="#flake" x="39" y="102"/><use xlink:href="#flake" x="116" y="105"/>
+  </symbol>
+  <symbol id="fog" viewBox="0 0 160 132">
+    <use xlink:href="#puff" x="80" y="52"/>
+    <path d="M25 99H115M56 111H135" stroke-linecap="round" stroke="#687d83" stroke-width="3.5"/>
+  </symbol>
+  <symbol id="dust" viewBox="0 0 160 132">
+    <use xlink:href="#wind" transform="translate(19 21) scale(1.75)" color="#a87044"/>
+    <g fill="#bc895b">
+      <circle cx="25" cy="25" r="4"/><circle cx="51" cy="32" r="3"/><circle cx="33" cy="88" r="4"/>
+      <circle cx="54" cy="106" r="5"/><circle cx="127" cy="87" r="3"/><circle cx="145" cy="100" r="4"/>
+    </g>
+  </symbol>
+</svg>

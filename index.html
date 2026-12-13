@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>МетеоТочка — Погода</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/widgets.css">
+  <link rel="stylesheet" href="css/map.css">
+  <script src="config.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main class="container">
+    <div class="section-title">
+      <h1>Узнать погоду</h1>
+      <button id="locate" class="action" type="button">
+        <svg class="icon"><use href="assets/icons.svg#target"/></svg>Моё местоположение
+      </button>
+    </div>
+    <div class="modes" role="group" aria-label="Как выбрать место">
+      <button type="button" aria-pressed="true" aria-controls="coordinates">
+        <svg class="icon"><use href="assets/icons.svg#pin"/></svg>По координатам
+      </button>
+      <button type="button" aria-pressed="false" aria-controls="picker">
+        <svg class="icon"><use href="assets/icons.svg#map"/></svg>На карте
+      </button>
+    </div>
+    <form id="coordinates" novalidate autocomplete="off">
+      <div class="field">
+        <label for="lat">Широта</label>
+        <input id="lat" name="lat" inputmode="decimal" placeholder="Например, 55.7558" required aria-describedby="lat-error">
+        <small id="lat-error" role="alert"></small>
+      </div>
+      <div class="field">
+        <label for="lon">Долгота</label>
+        <input id="lon" name="lon" inputmode="decimal" placeholder="Например, 37.6173" required aria-describedby="lon-error">
+        <small id="lon-error" role="alert"></small>
+      </div>
+      <button class="primary" type="submit">Показать погоду</button>
+    </form>
+    <form id="picker" hidden>
+      <div class="map"></div>
+      <div class="picker-actions">
+        <p id="map-hint" role="status">Нажмите на карту, чтобы выбрать место.</p>
+        <button class="primary" type="submit" disabled>Показать погоду</button>
+      </div>
+    </form>
+    <noscript>Для показа погоды включите JavaScript в браузере.</noscript>
+    <p id="file-warning" hidden>Откройте папку public через локальный HTTP-сервер. Инструкция есть в README.</p>
+
+    <section aria-labelledby="locations">
+      <div class="section-title list-title">
+        <h2 id="locations">Мои места</h2>
+        <div class="settings">
+          <button class="action" id="refresh" type="button" aria-label="Обновить все" title="Обновить все">
+            <svg class="icon"><use href="assets/icons.svg#refresh"/></svg><span>Обновить все</span>
+          </button>
+          <div class="units" role="group" aria-label="Единицы температуры">
+            <button type="button" data-unit="C" aria-pressed="true" aria-label="Градусы Цельсия">°C</button>
+            <button type="button" data-unit="F" aria-pressed="false" aria-label="Градусы Фаренгейта">°F</button>
+          </div>
+          <button id="theme" class="square" type="button" aria-label="Тёмная тема" aria-pressed="false">
+            <svg class="icon"><use href="assets/icons.svg#moon"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="cards"></div>
+      <div class="empty" hidden>
+        <svg aria-hidden="true" width="96" height="80"><use href="assets/weather.svg#partly"/></svg>
+        <h3>Здесь появится погода</h3>
+        <p>Выберите точку на карте или введите координаты выше.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>Погода от <a href="https://www.weatherapi.com/" target="_blank" rel="noopener">WeatherAPI.com</a></span>
+    <span>Карты © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>
+  </footer>
+
+  <template id="widget">
+    <article class="card" tabindex="-1">
+      <div class="summary">
+        <div class="city-row">
+          <h3><button class="rename" type="button" aria-haspopup="dialog"></button></h3>
+          <span class="local-time" title="Местное время" hidden><time></time></span>
+          <div class="card-actions">
+            <button class="reload square" type="button" aria-label="Обновить погоду" title="Обновить погоду">
+              <svg class="icon"><use href="assets/icons.svg#refresh"/></svg>
+            </button>
+            <button class="remove square" type="button" aria-label="Удалить место" title="Удалить место">
+              <svg class="icon"><use href="assets/icons.svg#close"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="position"></div>
+        <div class="reading" hidden>
+          <strong class="temp"></strong>
+          <div class="condition"></div>
+          <div class="feels"></div>
+          <svg class="weather-icon" aria-hidden="true"><use/></svg>
+        </div>
+        <div class="status" role="status">Загружаем погоду…</div>
+        <button type="button" class="retry" hidden>Попробовать снова</button>
+      </div>
+      <div class="stale" hidden role="status"></div>
+      <dl class="metrics">
+        <div><dt>Ветер</dt><dd class="wind">—</dd></div>
+        <div><dt>Влажность</dt><dd class="humidity">—</dd></div>
+        <div><dt>Давление</dt><dd class="pressure">—</dd></div>
+      </dl>
+      <div class="map"></div>
+    </article>
+  </template>
+
+  <template id="map-tools">
+    <div class="tiles" aria-hidden="true"></div>
+    <svg class="marker" aria-hidden="true"><use href="assets/icons.svg#marker"/></svg>
+    <div class="zoom">
+      <button type="button" data-zoom="1" aria-label="Приблизить"><svg class="icon"><use href="assets/icons.svg#plus"/></svg></button>
+      <button type="button" data-zoom="-1" aria-label="Отдалить"><svg class="icon"><use href="assets/icons.svg#minus"/></svg></button>
+    </div>
+    <a class="credit" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+    <button class="restore" type="button" hidden>Загрузить карту улиц</button>
+  </template>
+
+  <dialog id="rename-dialog" aria-labelledby="rename-title">
+    <form method="dialog">
+      <h2 id="rename-title">Название локации</h2>
+      <input name="name" aria-label="Новое название" required maxlength="45" pattern=".*\S.*" autofocus>
+      <div class="dialog-row">
+        <button type="button" class="action">Отмена</button>
+        <button class="primary" value="save">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

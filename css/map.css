@@ -1,0 +1,63 @@
+.map {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #dfebfb;
+  color: #182b47;
+}
+.card .map { margin: 0 14px 14px; height: 132px; }
+.tiles { overflow: hidden; position: absolute; inset: 0; user-select: none; }
+.tiles:focus-visible { outline-offset: -3px; border-radius: inherit; }
+#picker { margin-top: 18px; }
+#picker .tiles { cursor: crosshair; }
+#picker .map { height: clamp(230px, 38vh, 340px); }
+#picker .map:not(.atlas) .tiles { touch-action: none; }
+#picker .tiles.dragging { cursor: grabbing; }
+#picker .tiles:focus-visible::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: 700 24px/1 sans-serif;
+  text-shadow: 0 0 3px white;
+}
+#map-hint { color: var(--muted); font-size: 14px; }
+.picker-actions { margin-top: 14px; display: flex; gap: 12px; justify-content: space-between; align-items: center; }
+.picker-actions .primary { min-width: max(200px, 24%); }
+.picker-actions .primary:disabled { background: var(--text); opacity: .46; }
+@media (max-width: 790px) {
+  .picker-actions { align-items: stretch; flex-direction: column; }
+}
+.tiles img {
+  pointer-events: none;
+  position: absolute;
+  width: 256px;
+  height: 256px;
+  filter: saturate(.58) brightness(1.08) contrast(.91);
+}
+[data-theme=dark] .tiles img { filter: invert(.88) hue-rotate(180deg) saturate(.65); }
+.marker {
+  pointer-events: none;
+  width: 30px;
+  height: 37px;
+  position: absolute;
+  transform: translate(-50%, -97%);
+  filter: drop-shadow(0 3px 4px #0f357e60);
+}
+.map button { width: 32px; height: 32px; background: white; }
+.map button:disabled { opacity: 1; color: #a3acbb; }
+.map button:hover:enabled { color: #2456f1; background: #f1f6ff; }
+.map button:focus-visible { outline-offset: -3px; }
+.map button .icon { width: 18px; height: 18px; stroke-width: 2.2; }
+.zoom, .restore { position: absolute; border-radius: 9px; box-shadow: 0 2px 6px #24355b30; }
+.zoom { display: grid; left: 12px; top: 12px; overflow: hidden; }
+.zoom button + button { border-top: 1px solid #e6eaf0; }
+.credit { position: absolute; right: 0; bottom: 0; padding: 2px 6px; background: #fffd; font: 11px Arial, sans-serif; }
+.atlas { background: #bbdef7; }
+.tiles canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+.atlas .marker, .atlas .zoom { display: none; }
+.map .restore { font-size: 11px; left: 5px; bottom: 5px; width: auto; height: 24px; padding: 0 7px; }
+#picker .zoom button { width: 40px; height: 40px; }
+@container (max-width: 400px) { .card .map { margin: 0 12px 12px; height: 126px; } }
