@@ -23,7 +23,6 @@ function save() {
 }
 
 function updateList() {
-  document.querySelector('.empty').hidden = widgets.size > 0;
   refresh.hidden = !widgets.size;
 }
 

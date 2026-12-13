@@ -75,7 +75,7 @@ a:hover, .action:hover:not(:disabled) { text-decoration: underline; text-underli
   fill: none;
 }
 .container { width: min(956px, 91%); margin-inline: auto; }
-.section-title, .dialog-row, footer {
+.section-title, .dialog-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -146,17 +146,6 @@ input[aria-invalid=true] { border-color: var(--danger); }
 .units button { width: 37px; height: 29px; font-size: 14px; border-radius: 8px; color: var(--muted); }
 .units [aria-pressed=true] { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px #0001; }
 .units [aria-pressed=false]:hover { color: var(--text); }
-.empty {
-  text-align: center;
-  padding: 54px 14px;
-  background: var(--surface);
-  border: 1px solid var(--edge);
-  border-radius: 18px;
-}
-.empty h3 { margin: 12px 0; font-size: 22px; }
-.empty p { color: var(--muted); }
-footer { color: var(--muted); font-size: 13px; padding-block: 26px; }
-footer a { font-weight: 700; }
 dialog {
   border: none;
   border-radius: 20px;
@@ -215,12 +204,10 @@ body:has(dialog[open]) { overflow: hidden; }
   input { padding-inline: 10px; }
   dialog { padding: 14px; }
   .dialog-row { flex-wrap: wrap; }
-  footer { font-size: 11px; gap: 5px; }
 }
 @media (max-width: 390px) {
   #coordinates { grid-template-columns: 1fr; }
   h2 { font-size: 19px; }
-  footer { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

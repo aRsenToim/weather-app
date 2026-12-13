@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>МетеоТочка — Погода</title>
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/widgets.css">
   <link rel="stylesheet" href="css/map.css">
@@ -67,18 +66,8 @@
         </div>
       </div>
       <div id="cards"></div>
-      <div class="empty" hidden>
-        <svg aria-hidden="true" width="96" height="80"><use href="assets/weather.svg#partly"/></svg>
-        <h3>Здесь появится погода</h3>
-        <p>Выберите точку на карте или введите координаты выше.</p>
-      </div>
     </section>
   </main>
-
-  <footer class="container">
-    <span>Погода от <a href="https://www.weatherapi.com/" target="_blank" rel="noopener">WeatherAPI.com</a></span>
-    <span>Карты © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>
-  </footer>
 
   <template id="widget">
     <article class="card" tabindex="-1">
